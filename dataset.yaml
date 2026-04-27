@@ -1,0 +1,9 @@
+names:
+- normal
+- blur
+- distortion
+- noise
+nc: 4
+path: dataset
+train: dataset/splits/train
+val: dataset/splits/val

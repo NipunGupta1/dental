@@ -1,0 +1,70 @@
+# Configuration file for Dental AI Pipeline
+
+dataset:
+  raw_dir: "dataset/raw"
+  processed_dir: "dataset/processed"
+  splits_dir: "dataset/splits"
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  image_size: 640
+
+model:
+  pretrained_dir: "models/pretrained"
+  trained_dir: "models/trained"
+  backbone: "yolov8n"
+  num_classes: 4
+  class_names:
+    - "normal"
+    - "blur"
+    - "distortion"
+    - "noise"
+
+training:
+  epochs: 50
+  batch_size: 16
+  learning_rate: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  patience: 10
+  device: "cuda"  # or "cpu"
+
+inference:
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  max_detections: 100
+
+gradcam:
+  enabled: true
+  target_layer: "model.model.23"  # YOLOv8 specific
+  alpha: 0.5
+  colormap: "jet"
+
+reports:
+  format: "pdf"  # or "html"
+  include_images: true
+  include_heatmap: true
+  template: "professional"  # or "simple"
+  max_images_per_page: 4
+
+hardware:
+  serial:
+    port: "COM3"
+    baudrate: 115200
+    timeout: 1
+  network:
+    host: "192.168.1.100"
+    port: 8000
+    timeout: 5
+
+logging:
+  level: "INFO"
+  log_file: "logs/pipeline.log"
+  max_size: 10485760  # 10MB
+
+output:
+  results_dir: "results"
+  reports_dir: "reports"
+  captured_dir: "captured"
+  models_dir: "models"
